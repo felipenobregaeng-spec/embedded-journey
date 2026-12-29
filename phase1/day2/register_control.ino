@@ -3,10 +3,6 @@
 #include <assert.h>
 #include <stdio.h>
 
-#define REG32(addr)          (*(volatile uint32_t *)(addr))
-#define GPIO_OUT_REG         0x3FF44004U
-#define GPIO_OUT_W1TS_REG    0x3FF44008U
-#define GPIO_OUT_W1TC_REG    0x3FF4400CU
 #define SET_BIT(reg, n)    ((reg) |= (1U << (n)))
 #define CLEAR_BIT(reg, n)  ((reg) &= ~(1U << (n)))
 #define TOGGLE_BIT(reg, n) ((reg) ^= (1U << (n)))
