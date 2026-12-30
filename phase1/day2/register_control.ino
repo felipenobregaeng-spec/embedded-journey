@@ -15,6 +15,8 @@ typedef struct
   volatile uint32_t OUT;
   volatile uint32_t OUT_W1TS;
   volatile uint32_t OUT_W1TC;
+  uint32_t          RESERVED[5];
+  volatile uint32_t ENABLE_W1TS;
 } gpio_out_regs;
 
 #define GPIO_OUT ((gpio_out_regs *)0x3FF44004U)
@@ -66,7 +68,7 @@ void setup()
 {
     Serial.begin(115200);
     for (uint8_t i = 0; i < 4; i++) {
-        pinMode(LED_PINS[i], OUTPUT);
+        GPIO_OUT->ENABLE_W1TS = (1<<LED_PINS[i]);
     }
 }
 
