@@ -3,6 +3,7 @@
 #include <assert.h>
 #include <stdio.h>
 
+
 #define SET_BIT(reg, n)    ((reg) |= (1U << (n)))
 #define CLEAR_BIT(reg, n)  ((reg) &= ~(1U << (n)))
 #define TOGGLE_BIT(reg, n) ((reg) ^= (1U << (n)))
@@ -64,19 +65,24 @@ static void leds_write_reg(uint8_t value)
     GPIO_OUT->OUT_W1TS = on;  //turns on leds that must light up
 }
 
-void setup()
-{
+void setup() {
     Serial.begin(115200);
     for (uint8_t i = 0; i < 4; i++) {
-        GPIO_OUT->ENABLE_W1TS = (1<<LED_PINS[i]);
+        pinMode(LED_PINS[i], OUTPUT);
+    }
+
+    run_gpio_benchmark();
+}
+
+void loop() {
+    static uint8_t loops = 0;
+    while (loops <= 32) {
+        static uint8_t counter = 0;
+        leds_write_reg(counter);
+        Serial.printf("dec=%u hex=0x%02X\n", counter, counter);
+        counter = (counter + 1) & 0x0F;
+        loops++;
+        delay(500);
     }
 }
 
-void loop()
-{
-    static uint8_t counter = 0;
-    leds_write_reg(counter);
-    Serial.printf("dec=%u hex=0x%02X\n", counter, counter);
-    counter = (counter + 1) & 0x0F;
-    delay(500);
-}
